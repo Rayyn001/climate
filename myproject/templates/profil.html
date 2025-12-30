@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Profil | ClimaLive Kalimantan Barat</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/profil.css') }}">
+</head>
+
+<body>
+
+<!--NAVBAR-->
+<header class="navbar">
+  <div class="nav-left">
+    <div class="logo">
+      ClimaLive
+    </div>
+  </div>
+
+  <div class="nav-center">
+    <input type="text" placeholder="Cari daerah..." class="search-bar">
+  </div>
+
+  <div class="nav-right">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <!-- <a href="{{ url_for('logout') }}">Logout</a> -->
+  </div>
+</header>
+
+<!-- ===== CONTENT ===== -->
+<main class="content">
+  <div class="content-box">
+    <h1>ClimaLive Kalimantan Barat</h1>
+
+    <p>
+      ClimaLive adalah dashboard pemantauan cuaca real-time
+      untuk wilayah Kalimantan Barat. Platform ini membantu
+      masyarakat memantau kondisi cuaca, potensi bencana,
+      serta perubahan iklim secara cepat dan mudah dipahami.
+    </p>
+
+    <p>
+      Data cuaca diperoleh dari sumber terpercaya dan
+      diperbarui secara berkala untuk mendukung
+      kewaspadaan dini terhadap cuaca ekstrem.
+    </p>
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  Desain by Kelompok III
+</footer>
+
+</body>
+</html>
+
+
+

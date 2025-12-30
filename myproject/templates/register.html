@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrasi | ClimaLive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body class="auth">
+
+  <main class="auth-wrapper">
+
+    <div class="auth-card">
+      <h2>Registrasi</h2>
+
+      <form method="POST">
+        <input 
+          type="email" 
+          name="email" 
+          placeholder="Masukkan Email" 
+          required
+        >
+
+        <input 
+          type="password" 
+          name="password" 
+          placeholder="Masukkan Password" 
+          required
+        >
+
+        <input 
+          type="password" 
+          name="conf_password" 
+          placeholder="Ulang Password" 
+          required
+        >
+
+        <div class="btn-group">
+          <button type="submit">Daftar</button>
+          <a href="{{ url_for('login') }}" class="secondary">Login</a>
+        </div>
+      </form>
+    </div>
+
+    <footer class="footer">
+      Desain by kelompok III
+    </footer>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>ClimaLive Kalimantan Barat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="topbar">
+
+  <!-- LEFT -->
+  <div class="top-left">
+    <span class="logo-dot"></span>
+    <strong>ClimaLive Kalimantan Barat</strong>
+  </div>
+
+  <!-- CENTER SEARCH -->
+  <div class="search-box">
+    <input type="text" placeholder="Cari daerah...">
+    <span>🔍</span>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="top-right">
+    <a href="{{ url_for('login') }}" class="top-btn">Contact Center</a>
+
+    {% if email %}
+      <a href="{{ url_for('dashboard') }}" class="top-btn">Dashboard</a>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="top-btn">Login</a>
+    {% endif %}
+
+    <div class="clock">
+      <div id="clock-date">--</div>
+      <div id="clock-time">--</div>
+    </div>
+  </div>
+
+</header>
+
+<!-- ================= MENU ================= -->
+<nav class="menu-btn">
+  <a href="{{ url_for('profil') }}" class="active"><button onclick="scrollToSection('profil')">about</button></a>
+  <button onclick="scrollToSection('cuaca')">Cuaca</button>
+  <button onclick="scrollToSection('iklim')">Iklim</button>
+</nav>
+
+<!-- ================= CONTENT ================= -->
+<main class="container">
+
+  <!-- ALERT -->
+  <section class="alert">
+    ⚠️ <b>Peringatan dini Cuaca Kalimantan Barat</b><br>
+    Waspada hujan lebat disertai angin kencang di beberapa wilayah.
+  </section>
+
+  <!-- ================= CUACA ================= -->
+  <section id="cuaca" class="weather-row">
+    {% for kota in ["Singkawang","Pontianak","Bengkayang","Landak","Mempawah","Sanggau","Ketapang"] %}
+    <div class="weather-card" data-kota="{{ kota }}">
+      <h4>{{ kota }}</h4>
+      <p class="suhu">--°C</p>
+      <span class="kondisi">Memuat...</span>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- ================= IKLIM / PETA ================= -->
+  <section id="iklim" class="map-section">
+    <h3>Peta Rawan Terjadi Bencana</h3>
+
+    <div class="map-row">
+      <div class="map-card">
+        <img src="{{ url_for('static', filename='img/petakalimantanbarat.jpg') }}">
+        <p>Peta Wilayah Kalimantan Barat</p>
+      </div>
+
+      <div class="map-card">
+        <img src="{{ url_for('static', filename='img/petabahayabanjir.png') }}">
+        <p>Peta Potensi Banjir</p>
+      </div>
+
+      <div class="map-card">
+        <img src="{{ url_for('static', filename='img/petacurahhujan.jpeg') }}">
+        <p>Peta Curah Hujan</p>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  Desain by kelompok III
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+/* SCROLL MENU */
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
+
+/* JAM WIB */
+function updateClock() {
+  const now = new Date();
+  const hari = now.toLocaleDateString("id-ID", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+  const jam = now.toLocaleTimeString("id-ID");
+
+  document.getElementById("clock-date").innerText = hari;
+  document.getElementById("clock-time").innerText = jam + " WIB";
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+/* LOAD CUACA */
+async function loadCuaca() {
+  try {
+    const res = await fetch("/api/cuaca-kalbar");
+    const data = await res.json();
+
+    document.querySelectorAll(".weather-card").forEach(card => {
+      const kota = card.dataset.kota;
+      if (data[kota]) {
+        card.querySelector(".suhu").innerText = data[kota].suhu + "°C";
+        card.querySelector(".kondisi").innerText = data[kota].kondisi;
+      }
+    });
+  } catch (e) {
+    console.error(e);
+  }
+}
+loadCuaca();
+setInterval(loadCuaca, 60000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Center | ClimaLive Kalimantan Barat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <div class="logo">ClimaLive Kalimantan Barat</div>
+
+  <div class="search-box">
+    <input type="text" placeholder="Cari daerah....">
+    <button>🔍</button>
+  </div>
+  
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="main">
+  <div class="contact-card">
+
+    <form method="POST" action="{{ url_for('contact') }}">
+      <div class="form-group">
+        <label>Nama Pelapor :</label>
+        <input type="text" name="nama" required>
+      </div>
+
+      <div class="form-group">
+        <label>Lokasi Kejadian :</label>
+        <input type="text" name="lokasi" required>
+      </div>
+
+      <div class="form-group">
+        <label>Jenis Laporan :</label>
+        <input type="text" name="jenis" required>
+      </div>
+
+      <div class="form-group">
+        <label>Kondisi Cuaca :</label>
+        <input type="text" name="cuaca" required>
+      </div>
+
+      <div class="form-action">
+        <a href="{{ url_for('dashboard') }}" class="btn logout">Dashboard</a>
+        <button type="submit" class="btn submit">Kirim</button>
+      </div>
+    </form>
+
+  </div>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  Desain by kelompok III
+</footer>
+
+</body>
+</html>

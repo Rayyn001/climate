@@ -1,0 +1,106 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* BODY CENTER */
+body.auth {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #9fc2e8, #e8f0f8);
+}
+
+/* WRAPPER */
+.auth-wrapper {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+/* CARD */
+.auth-card {
+  width: min(420px, 100%);
+  padding: 35px 40px;
+  background: linear-gradient(to bottom, #dfe9f7, #b8cdea);
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* TITLE */
+.auth-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 8px 0;
+  background: #e6e6e6;
+  border: 1px solid #666;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* INPUT */
+.auth-card input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 15px;
+  background: #ededed;
+  border: 1px solid #666;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* BUTTON GROUP */
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-group button,
+.btn-group a {
+  flex: 1;
+  padding: 9px 0;
+  background: #e6e6e6;
+  border: 1px solid #666;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+  color: #000;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-group button:hover,
+.btn-group a:hover {
+  background: #d2d2d2;
+}
+
+/* ALERT */
+.alert {
+  margin-bottom: 12px;
+  padding: 8px;
+  text-align: center;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.alert.success {
+  background: #cfe9cf;
+  border: 1px solid #5aa05a;
+}
+
+.alert.danger,
+.alert.error {
+  background: #f1c7c7;
+  border: 1px solid #c45b5b;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #333;
+  opacity: 0.8;
+}

@@ -1,0 +1,171 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #739FD5 50%, #D2D7DC 100%);
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 0 0 18px 18px;
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.logo-dot {
+  width: 18px;
+  height: 18px;
+  background: #6b7fd7;
+  border-radius: 50%;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  gap: 8px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 260px;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-btn {
+  background: white;
+  padding: 6px 14px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: black;
+  font-size: 14px;
+}
+
+.clock {
+  font-size: 12px;
+  text-align: right;
+}
+
+/* ===== MENU ===== */
+.menu-btn {
+  display: flex;
+  gap: 10px;
+  padding: 16px 24px;
+}
+
+.menu-btn button {
+  background: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+/* ===== CONTENT ===== */
+.container {
+  padding: 20px 28px 120px;
+}
+
+.alert {
+  background: rgba(255,255,255,0.45);
+  padding: 18px;
+  border-radius: 18px;
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.weather-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.weather-card {
+  background: rgba(255,255,255,0.55);
+  border-radius: 20px;
+  padding: 16px;
+  text-align: center;
+}
+
+.map-section h3 {
+  background: rgba(255,255,255,0.55);
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 14px;
+}
+
+.map-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+  margin-top: 16px;
+}
+
+.map-card {
+  background: rgba(255,255,255,0.6);
+  border-radius: 22px;
+  padding: 18px;
+  text-align: center;
+}
+
+.map-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.map-card p {
+  background: rgba(255,255,255,0.7);
+  padding: 8px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  margin-top: 80px;
+  padding-bottom: 24px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+/* ===== FIX CLOCK HILANG ===== */
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.clock {
+  font-size: 12px;
+  text-align: right;
+  line-height: 1.2;
+  white-space: nowrap;
+}

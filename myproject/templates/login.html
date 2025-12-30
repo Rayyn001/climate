@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | ClimaLive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body class="auth">
+
+  <main class="auth-wrapper">
+
+    <div class="auth-card">
+      <h2>Login</h2>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <div class="btn-group">
+          <button type="submit">Login</button>
+          <a href="{{ url_for('register') }}" class="secondary">Registrasi</a>
+        </div>
+      </form>
+    </div>
+
+    <footer class="footer">
+      Desain by kelompok III
+    </footer>
+
+  </main>
+
+</body>
+</html>
